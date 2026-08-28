@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="莎车传统建筑三维数字化保护与活态传承研究——大学生创新创业训练计划项目介绍">
+<title>莎车传统建筑三维数字化保护与活态传承研究</title>
+<style>
+/* ============================================================
+   配色：暖沙色 + 陶土色 + 深青绿（丝绸之路建筑质感）
+   ============================================================ */
+:root {
+  --sand: #f7f1e6;          /* 沙色背景 */
+  --sand-deep: #efe4d0;
+  --ink: #3a3226;           /* 深墨色正文 */
+  --ink-light: #6b6252;
+  --teal: #14595a;          /* 深青绿 主色 */
+  --teal-light: #e3efec;
+  --clay: #c0522a;          /* 陶土橙 点缀色 */
+  --gold: #b98a2f;          /* 麦金 */
+  --white: #fffdf8;
+  --border: #e2d5bd;
+  --radius: 16px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", "Noto Serif SC", serif;
+  color: var(--ink);
+  background: var(--sand);
+  line-height: 1.8;
+}
+.container { width: min(1060px, 92%); margin: 0 auto; }
+
+/* ---------- 顶部导航 ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247,241,230,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav .container {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+.brand .mark {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--teal); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+.nav-links { display: flex; gap: 26px; }
+.nav-links a { font-size: 14.5px; color: var(--ink-light); transition: color .3s; }
+.nav-links a:hover { color: var(--clay); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding: 96px 0 88px;
+  text-align: center;
+  background:
+    radial-gradient(1200px 400px at 50% -10%, rgba(185,138,47,.14), transparent 60%),
+    linear-gradient(180deg, var(--sand) 0%, #fcf8f0 100%);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+/* 几何纹样点缀（伊斯兰式八芒星，SVG 淡色） */
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2314595a' stroke-width='1'%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+.hero .kicker {
+  display: inline-block;
+  font-size: 13px; letter-spacing: 2px;
+  color: var(--clay);
+  border: 1px solid var(--clay);
+  border-radius: 999px;
+  padding: 5px 16px;
+  margin-bottom: 22px;
+  background: rgba(192,82,42,.05);
+}
+.hero h1 {
+  font-size: clamp(30px, 4.6vw, 48px);
+  line-height: 1.3;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.hero h1 .accent { color: var(--teal); }
+.hero .sub {
+  font-size: clamp(15px, 2vw, 18px);
+  color: var(--ink-light);
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+.hero .meta {
+  display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  font-size: 13px; color: var(--ink-light);
+}
+.hero .meta span {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 14px;
+}
+.arch-divider {
+  position: relative;
+  height: 34px; margin: 44px auto 0;
+  width: min(560px, 80%);
+  border-bottom: 3px solid var(--gold);
+  border-left: 3px solid var(--gold);
+  border-right: 3px solid var(--gold);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  opacity: .5;
+}
+
+/* ---------- 章节通用 ---------- */
+.section { padding: 76px 0; }
+.section-head { text-align: center; margin-bottom: 48px; }
+.section-head .tag {
+  display: inline-block; font-size: 13px; letter-spacing: 1px;
+  color: var(--clay); font-weight: 600;
+  margin-bottom: 10px;
+}
+.section-head h2 {
+  font-size: clamp(24px, 3.4vw, 34px);
+  font-weight: 800;
+}
+.section-head .line {
+  width: 52px; height: 3px; background: var(--gold);
+  margin: 14px auto 0; border-radius: 3px;
+}
+
+/* ---------- 简介 ---------- */
+.intro {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 44px;
+  box-shadow: 0 14px 40px rgba(90,60,20,.06);
+  font-size: 16.5px;
+}
+.intro .lead { font-size: 18px; font-weight: 700; color: var(--teal); margin-bottom: 14px; }
+.intro strong { color: var(--teal); }
+
+/* ---------- 三个研究问题 ---------- */
+.questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+.q-card {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 30px 26px;
+  transition: transform .3s, box-shadow .3s;
+}
+.q-card:nth-child(2) { border-top-color: var(--gold); }
+.q-card:nth-child(3) { border-top-color: var(--clay); }
+.q-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(90,60,20,.1); }
+.q-num {
+  font-size: 40px; font-weight: 800; line-height: 1;
+  color: var(--sand-deep);
+  -webkit-text-stroke: 1.5px var(--teal);
+  margin-bottom: 14px;
+}
+.q-card h3 { font-size: 18px; margin-bottom: 8px; }
+.q-card p { color: var(--ink-light); font-size: 14.5px; }
+.q-card .ask {
+  display: inline-block; margin-top: 14px;
+  font-size: 13px; color: var(--clay);
+  background: rgba(192,82,42,.07);
+  border-radius: 999px; padding: 3px 12px;
+}
+
+/* ---------- 技术路线：存形·赋义·活化 ---------- */
+.route-wrap { background: linear-gradient(180deg, #f3ead8, #efe4d0); }
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
+}
+.route-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(90,60,20,.08);
+  transition: transform .3s;
+}
+.route-card:hover { transform: translateY(-6px); }
+.route-head {
+  padding: 22px 26px;
+  color: #fff;
+  display: flex; align-items: center; gap: 14px;
+}
+.route-head.r1 { background: linear-gradient(135deg, #14595a, #1f7a75); }
+.route-head.r2 { background: linear-gradient(135deg, #b98a2f, #d9a43c); }
+.route-head.r3 { background: linear-gradient(135deg, #c0522a, #d97a46); }
+.route-head .big { font-size: 30px; font-weight: 800; line-height: 1; }
+.route-head .label { font-size: 14px; opacity: .9; }
+.route-body { padding: 24px 26px; }
+.route-body p { color: var(--ink-light); font-size: 14.5px; margin-bottom: 14px; }
+.route-body ul { list-style: none; }
+.route-body li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+.route-body li::before {
+  content: "◆";
+  position: absolute; left: 0; top: 0;
+  font-size: 11px; color: var(--clay);
+}
+
+/* ---------- 实施计划时间线 ---------- */
+.timeline { position: relative; margin-top: 10px; }
+.timeline::before {
+  content: "";
+  position: absolute; left: 24px; top: 0; bottom: 0;
+  width: 3px; background: linear-gradient(180deg, var(--teal), var(--gold), var(--clay));
+  border-radius: 3px;
+}
+.tl-item { position: relative; padding: 0 0 34px 74px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute; left: 12px; top: 4px;
+  width: 27px; height: 27px; border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: var(--teal);
+}
+.tl-item:nth-child(2) .tl-dot { border-color: var(--gold); color: var(--gold); }
+.tl-item:nth-child(3) .tl-dot { border-color: var(--clay); color: var(--clay); }
+.tl-item:nth-child(4) .tl-dot { border-color: var(--teal); color: var(--teal); }
+.tl-date {
+  display: inline-block;
+  font-size: 13px; font-weight: 700;
+  color: var(--clay);
+  background: rgba(192,82,42,.08);
+  border-radius: 999px; padding: 2px 12px;
+  margin-bottom: 8px;
+}
+.tl-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+.tl-card h3 { font-size: 17px; margin-bottom: 6px; }
+.tl-card p { color: var(--ink-light); font-size: 14px; }
+
+/* ---------- 预期成果 ---------- */
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.outcome {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 18px;
+  text-align: center;
+  transition: transform .3s;
+}
+.outcome:hover { transform: translateY(-4px); }
+.outcome .ic { font-size: 26px; margin-bottom: 10px; }
+.outcome h4 { font-size: 15.5px; margin-bottom: 6px; color: var(--teal); }
+.outcome p { font-size: 13px; color: var(--ink-light); }
+
+/* ---------- 页脚 ---------- */
+.footer {
+  background: #242a20;
+  color: #b9b2a0;
+  padding: 40px 0;
+  text-align: center;
+  font-size: 13.5px;
+}
+.footer .big { font-size: 15px; color: #e8e2d2; margin-bottom: 6px; }
+
+/* ---------- 动画 ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .intro { padding: 28px 22px; }
+  .section { padding: 60px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 导航 ================= -->
+<header class="nav">
+  <div class="container">
+    <a href="#top" class="brand"><span class="mark">筑</span> 莎车·数字遗产</a>
+    <nav class="nav-links">
+      <a href="#intro">项目简介</a>
+      <a href="#questions">研究问题</a>
+      <a href="#route">技术路线</a>
+      <a href="#plan">实施计划</a>
+      <a href="#outcome">预期成果</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="top">
+  <div class="container">
+    <span class="kicker">大学生创新创业训练计划项目</span>
+    <h1>莎车传统建筑<span class="accent">三维数字化保护</span><br>与活态传承研究</h1>
+    <p class="sub">以“存形—赋义—活化”三位一体的技术框架，运用 3D+AI+AR 技术，
+      为古丝绸之路上的濒危建筑建立可留存、可解读、可传播的“数字档案”。</p>
+    <div class="meta">
+      <span>🏛 新疆·喀什·莎车</span>
+      <span>🗓 2025.06 — 2026.05</span>
+      <span>🧭 “存形·赋义·活化”全链条</span>
+    </div>
+    <div class="arch-divider"></div>
+  </div>
+</section>
+
+<!-- ================= 项目简介 ================= -->
+<section class="section" id="intro">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">ABOUT</span>
+      <h2>项目简介</h2>
+      <div class="line"></div>
+    </div>
+    <div class="intro reveal">
+      <p class="lead">用数字技术，为濒危建筑“抢救性建档”</p>
+      <p>莎车是古丝绸之路重镇、叶尔羌汗国故地，其“阿以旺”民居、巴扎商铺、土陶作坊、坎儿井附属建筑等传统建筑，融合了中原木构技艺、波斯拱券结构与多元几何纹样，是中华民族“多元一体”格局的建筑实证。2016 年莎车老城被命名为自治区级历史文化名城，现存各级文物保护单位 <strong>10 处</strong>、非物质文化遗产 <strong>40 项</strong>。</p>
+      <p>然而，随着城镇化进程加速，这些承载民族交融记忆的建筑遗产正面临损毁风险，且当地从未开展过系统性三维数字化建档，大量文化信息面临永久断层。本项目以数字技术开展抢救性建档，填补国家文化大数据体系在塔里木盆地西缘的基层节点空白，为“文化润疆”与边疆文化安全提供技术支撑。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 研究问题 ================= -->
+<section class="section" id="questions">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">QUESTIONS</span>
+      <h2>三个递进的研究问题</h2>
+      <div class="line"></div>
+    </div>
+    <div class="questions">
+      <div class="q-card reveal">
+        <div class="q-num">01</div>
+        <h3>如何完成系统性三维建档？</h3>
+        <p>对莎车濒危传统建筑开展厘米级、高精度的系统性三维数字化建档。</p>
+        <span class="ask">解决「数据从何而来」</span>
+      </div>
+      <div class="q-card reveal">
+        <div class="q-num">02</div>
+        <h3>如何让 AI 读懂建筑？</h3>
+        <p>突破“只建模不识义”的局限，实现建筑构件层面的文化语义识别。</p>
+        <span class="ask">解决「数据如何理解」</span>
+      </div>
+      <div class="q-card reveal">
+        <div class="q-num">03</div>
+        <h3>如何让文化抵达人心？</h3>
+        <p>将数字成果转化为轻量化、可交互、有温度的 Web 文化普惠体验。</p>
+        <span class="ask">解决「数据如何抵达人心」</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 技术路线 ================= -->
+<section class="section route-wrap" id="route">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">ROUTE</span>
+      <h2>项目内容与技术路线</h2>
+      <div class="line"></div>
+    </div>
+    <div class="route-grid">
+      <div class="route-card reveal">
+        <div class="route-head r1">
+          <span class="big">存形</span>
+          <span class="label">多源融合三维重建</span>
+        </div>
+        <div class="route-body">
+          <p>针对老城巷道狭窄、日照强烈、木雕镂空复杂的特点，采用“倾斜摄影 + 手持 LiDAR”多源融合方案，在 RealityCapture 中联合解算。</p>
+          <ul>
+            <li>控制点辅助对齐与多重质量控制</li>
+            <li>几何误差控制在厘米级</li>
+            <li>纹理分辨率 ≥ 10mm/pixel</li>
+          </ul>
+        </div>
+      </div>
+      <div class="route-card reveal">
+        <div class="route-head r2">
+          <span class="big">赋义</span>
+          <span class="label">AI 驱动构件语义化</span>
+        </div>
+        <div class="route-body">
+          <p>构建“构件类别—装饰母题—文化语义”三层标注体系，基于 YOLOv8 结合迁移学习与数据增强训练构件检测模型。</p>
+          <ul>
+            <li>有效标注样本 ≥ 300 个</li>
+            <li>mAP@0.5 稳定超过 80%</li>
+            <li>建成可交互查询的“文化语义档案库”</li>
+          </ul>
+        </div>
+      </div>
+      <div class="route-card reveal">
+        <div class="route-head r3">
+          <span class="big">活化</span>
+          <span class="label">数字展厅与 AR 交互</span>
+        </div>
+        <div class="route-body">
+          <p>基于 Three.js 开发跨终端 Web 3D 数字展厅，结合二维码与 WebXR 实现轻量级 AR 体验。</p>
+          <ul>
+            <li>构件高亮交互 + 中维双语界面</li>
+            <li>LOD 分级加载，低端手机流畅运行</li>
+            <li>南疆青少年手机扫码“走进”虚拟建筑</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 实施计划 ================= -->
+<section class="section" id="plan">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">PLAN</span>
+      <h2>实施计划</h2>
+      <div class="line"></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot">1</div>
+        <span class="tl-date">2025.06 — 2025.08</span>
+        <div class="tl-card">
+          <h3>调研与数据采集</h3>
+          <p>文献梳理、建筑点位踏勘与预选，完成“倾斜摄影 + LiDAR”多源数据采集与质量核验。</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot">2</div>
+        <span class="tl-date">2025.09 — 2025.12</span>
+        <div class="tl-card">
+          <h3>模型训练与优化</h3>
+          <p>构建三层标注数据集，基于 YOLOv8 迁移学习完成构件检测模型训练与“文化语义档案库”建设。</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot">3</div>
+        <span class="tl-date">2026.01 — 2026.03</span>
+        <div class="tl-card">
+          <h3>展厅开发与试点</h3>
+          <p>开发 Web 3D 数字展厅、中维双语界面与 AR 体验，完成多机型兼容性与试点应用测试。</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot">4</div>
+        <span class="tl-date">2026.04 — 2026.05</span>
+        <div class="tl-card">
+          <h3>结题与成果凝练</h3>
+          <p>撰写结题报告与学术论文、申报软件著作权，制作答辩材料，提炼可复制的“AI+非遗”路径。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 预期成果 ================= -->
+<section class="section" id="outcome">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">OUTCOMES</span>
+      <h2>预期成果</h2>
+      <div class="line"></div>
+    </div>
+    <div class="outcomes">
+      <div class="outcome reveal">
+        <div class="ic">🏗️</div>
+        <h4>三维模型库</h4>
+        <p>高精度模型库与构件语义数据集</p>
+      </div>
+      <div class="outcome reveal">
+        <div class="ic">🖥️</div>
+        <h4>Web 数字展厅</h4>
+        <p>可公开访问的跨终端数字展厅</p>
+      </div>
+      <div class="outcome reveal">
+        <div class="ic">📚</div>
+        <h4>文化语义档案库</h4>
+        <p>支持关键词检索的构件查询系统</p>
+      </div>
+      <div class="outcome reveal">
+        <div class="ic">📄</div>
+        <h4>论文与软著</h4>
+        <p>学术论文 1 篇、软件著作权 1 项</p>
+      </div>
+      <div class="outcome reveal">
+        <div class="ic">🎓</div>
+        <h4>科普教学方案</h4>
+        <p>面向中小学的乡土科普应用方案</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 页脚 ================= -->
+<footer class="footer">
+  <div class="container">
+    <p class="big">莎车传统建筑三维数字化保护与活态传承研究</p>
+    <p>大学生创新创业训练计划项目 · “存形—赋义—活化”三维数字技术保护路径</p>
+    <p style="margin-top:8px;opacity:.7">© 2025 — 2026 · 喀什大学</p>
+  </div>
+</footer>
+
+<script>
+// 滚动显现动画
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
